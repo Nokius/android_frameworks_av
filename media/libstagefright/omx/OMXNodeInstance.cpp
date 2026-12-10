@@ -1163,8 +1163,10 @@ status_t OMXNodeInstance::allocateBufferWithBackup(
     }
 
     // metadata buffers are not connected cross process
+    // hybris: except input metadata, droidmedia feeds camera recording
+    // metadata (gralloc handles owned by this process) from its client.
     bool isMeta = mMetadataType[portIndex] != kMetadataBufferTypeInvalid;
-    bool copy = !(crossProcess && isMeta);
+    bool copy = !(crossProcess && isMeta) || portIndex == kPortIndexInput;
 
     BufferMeta *buffer_meta = new BufferMeta(
             params, portIndex,

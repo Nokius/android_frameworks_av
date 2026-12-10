@@ -976,9 +976,10 @@ status_t BnOMX::onTransact(
             OMX_BOOL enable = (OMX_BOOL)data.readInt32();
 
             MetadataBufferType type = kMetadataBufferTypeInvalid;
+            // hybris: droidmedia runs MediaCodec/ACodec in the client and the
+            // OMX components in minimediaservice, so camera recording needs
+            // input metadata mode over Binder (Android 7+ allows this too).
             status_t err =
-                // only control output metadata via Binder
-                port_index != 1 /* kOutputPortIndex */ ? BAD_VALUE :
                 storeMetaDataInBuffers(node, port_index, enable, &type);
 
             reply->writeInt32(type);
